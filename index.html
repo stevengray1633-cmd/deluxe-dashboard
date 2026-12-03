@@ -26,7 +26,11 @@ const CONFIG={
   {"caption":"Christmas lights on Regent Street","alt":"Illuminated angels hanging over Regent Street after dark","url":"christmas-london/regent.webp"},
   {"caption":"Christmas at Covent Garden","alt":"A tall Christmas tree lit up in Covent Garden","url":"christmas-london/covent.webp"},
   {"caption":"Carnaby Street Christmas lights","alt":"Bright multicoloured Christmas decorations over Carnaby Street","url":"christmas-london/carnaby.webp"},
-  {"caption":"Christmas in Trafalgar Square","alt":"The Christmas tree and illuminated National Gallery at night","url":"christmas-london/trafalgar.webp"}
+  {"caption":"Christmas in Trafalgar Square","alt":"The Christmas tree and illuminated National Gallery at night","url":"christmas-london/trafalgar.webp"},
+  {"caption":"Oxford Street Christmas lights","alt":"Rows of illuminated white stars above Oxford Street","url":"christmas-london/oxford.webp"},
+  {"caption":"Christmas at Leadenhall Market","alt":"A purple Christmas tree and hanging baubles under Leadenhall Market’s glass roof","url":"christmas-london/leadenhall.webp"},
+  {"caption":"Christmas on Piccadilly","alt":"The Fortnum & Mason façade lit up for Christmas in Piccadilly","url":"christmas-london/piccadilly.webp"},
+  {"caption":"Christmas lights at Kew Gardens","alt":"A glasshouse lit blue and purple on the Christmas trail at Kew Gardens","url":"christmas-london/kew-glasshouse.webp"}
  ]
 };
 function clock(){const now=new Date();document.getElementById('time').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'}).format(now);document.getElementById('date').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}clock();setInterval(clock,1000);
