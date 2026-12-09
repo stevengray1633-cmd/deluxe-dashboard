@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deluxe | TfL Traffic Camera Wall</title>
+<link rel="preconnect" href="https://s3-eu-west-1.amazonaws.com">
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080c13;color:#f2f6fc}
+*{box-sizing:border-box}body{margin:0}
+main{display:grid;gap:5px;padding:5px}
+figure{margin:0;min-width:0;min-height:0;display:grid;grid-template-rows:auto auto;overflow:hidden;background:#080b11;border:1px solid #253247;border-radius:7px}
+.feed{position:relative;min-height:0;aspect-ratio:16/10;background:#060910}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+video.pending{opacity:0}
+.status{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;margin:0;background:#080c13;padding:12px;font-size:clamp(13px,1.7vw,22px)}
+.status[hidden]{display:none}
+figcaption{display:flex;align-items:baseline;gap:.7em;flex-wrap:wrap;padding:5px 10px;background:#142033;font-size:clamp(12px,1.25vw,19px)}
+figcaption span,footer{color:#b0c1d7}
+footer{padding:4px 8px;text-align:center;font-size:clamp(10px,1vw,14px);line-height:1.2;grid-column:1/-1}
+@media(min-width:720px) and (orientation:landscape){
+ main{height:100vh;height:100dvh;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr)) auto}
+ figure{grid-template-rows:minmax(0,1fr) auto}
+ .feed{aspect-ratio:auto}
+}
+</style></head>
+<body><main aria-label="Deluxe TfL traffic camera wall">
+<figure data-camera="00001.07317"><div class="feed"><p class="status" role="status">Loading TfL clip…</p></div><figcaption><strong>Hanger Lane Tunnel</strong><span>A40 · West portal</span></figcaption></figure>
+<figure data-camera="00001.07328"><div class="feed"><p class="status" role="status">Loading TfL clip…</p></div><figcaption><strong>Swakeleys Roundabout</strong><span>A40 · Westbound approach</span></figcaption></figure>
+<figure data-camera="00001.07450"><div class="feed"><p class="status" role="status">Loading TfL clip…</p></div><figcaption><strong>Piccadilly Circus</strong><span>West End</span></figcaption></figure>
+<figure data-camera="00001.06501"><div class="feed"><p class="status" role="status">Loading TfL clip…</p></div><figcaption><strong>Parliament Square</strong><span>Westminster · St Margaret’s Street</span></figcaption></figure>
+<footer>Powered by TfL Open Data · Short recorded clips, not continuous video · Refresh checked every two minutes</footer>
+</main>
+<script>
+"use strict";
+const source="https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/";
+const interval=120000;
+const maxHeld=15*60*1000;
+function release(v){if(!v)return;v.pause();v.removeAttribute("src");v.load();v.remove();}
+function setup(card,index){
+ const feed=card.querySelector(".feed");
+ const status=card.querySelector(".status");
+ const label=card.querySelector("strong").textContent;
+ let current=null,lastSwap=0;
+ function refresh(){
+  const next=document.createElement("video");
+  next.className="pending";next.setAttribute("aria-label",label+" traffic clip");
+  next.autoplay=true;next.muted=true;next.defaultMuted=true;next.loop=true;next.playsInline=true;next.preload="auto";
+  let done=false;
+  const timer=setTimeout(()=>finish(false),12000);
+  function finish(ok){
+   if(done)return;
+   done=true;clearTimeout(timer);
+   if(ok){
+    const previous=current;current=next;lastSwap=Date.now();next.classList.remove("pending");status.hidden=true;release(previous);
+   }else{
+    release(next);
+    if(!current||Date.now()-lastSwap>maxHeld){
+     release(current);current=null;status.textContent="TfL clip temporarily unavailable. Retrying…";status.hidden=false;
+    }
+   }
+  }
+  next.addEventListener("playing",()=>finish(true),{once:true});
+  next.addEventListener("error",()=>finish(false),{once:true});
+  feed.append(next);
+  next.src=source+card.dataset.camera+".mp4?t="+Date.now();
+  next.play().catch(()=>finish(false));
+ }
+ setTimeout(()=>{refresh();setInterval(refresh,interval);},index*450);
+}
+document.querySelectorAll("figure").forEach(setup);
+</script></body></html>
