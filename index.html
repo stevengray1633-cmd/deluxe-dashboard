@@ -38,7 +38,45 @@
 .room-legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
 @media(max-width:1100px){.room-panel{min-height:330px}}
 @media(max-width:600px){.room-panel{height:350px}}
-</style></head><body><div class="top">DELUXE FACILITIES &nbsp; | &nbsp; LIVE DASHBOARD</div><main class="dashboard"><section class="card news room-panel"><div class="heading">DELUXE MEETING ROOM BOOKINGS</div><div class="room-location">98 Theobalds Road · 1st Floor</div><div id="room-grid" class="room-grid" aria-label="Today's meeting room availability"></div><div class="room-footer"><div class="room-legend"><span><i class="room-available"></i>Available</span><span><i class="room-booked"></i>Booked</span><span><i class="room-unknown"></i>No data</span></div><span id="room-updated" aria-live="polite">Loading bookings…</span></div></section><section class="card clock"><div class="heading">CLOCK</div><div id="time" class="time">--:--</div><div id="date" class="date"></div><img class="facilities-logo" src="Deluxe facilities Logo.png" alt="Deluxe Facilities logo"></section><section class="card weather"><div class="heading">LONDON WEATHER</div><div id="temp" class="temp">--°C</div><div class="city">Greater London</div><div id="weather" class="detail">Loading forecast…</div></section><section class="card slides"><img id="slide" src="christmas-london/regent.webp" alt="Illuminated angels hanging over Regent Street after dark"><div class="slide-caption"><span id="caption">Christmas lights on Regent Street</span><a class="slide-credits" href="christmas-london/credits.html" target="_blank" rel="noopener">Photo credits</a></div></section><section class="card video" id="video"><div class="placeholder">VIDEO PANEL<br>Set your YouTube video ID in the CONFIG section of index.html<br>or replace this panel with your own permitted video embed.</div></section><section class="card bbc"><div class="bbc-news"><div class="heading">BBC UK NEWS</div><div id="bbc" class="status">Loading latest headlines…</div></div><div class="tube-panel"><div class="heading">LONDON UNDERGROUND · LIVE STATUS</div><div id="tube-list" class="tube-list" aria-live="polite">Loading TfL line statuses…</div><div id="tube-updated" class="tube-updated">Updates every 60 seconds · TfL</div></div></section></main><div class="settings">Refresh: rooms 1 min · news 10 min · weather 15 min · images 6 sec</div><script>
+
+/* Animated, condition-driven weather artwork (no external image dependency). */
+.weather{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.weather .heading{width:100%;margin-bottom:12px}
+.weather-main{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,20px);width:100%;flex:1;max-height:190px;min-height:0}
+.weather .temp{font-size:clamp(52px,6.4vw,122px);line-height:1;white-space:nowrap;margin:0}
+.weather .city{margin-top:7px}
+.weather-condition{font-size:clamp(17px,1.5vw,26px);font-weight:700;margin-top:10px;color:#f1f3f8}
+.weather .detail{font-size:clamp(12px,.9vw,17px);margin-top:7px}
+.wx{width:clamp(65px,7vw,136px);aspect-ratio:1;position:relative;flex-shrink:0;isolation:isolate}
+.wx span,.wx b,.wx i{position:absolute;display:none}
+.wx-sun{inset:4%;background:#ffcd58;clip-path:polygon(50% 0%,58% 20%,76% 7%,77% 29%,100% 26%,86% 45%,100% 58%,79% 64%,85% 86%,65% 79%,50% 100%,40% 80%,19% 92%,24% 69%,0% 65%,14% 48%,0% 32%,24% 30%,21% 8%,42% 20%);animation:wx-spin 32s linear infinite}
+.wx-sun:after{content:"";position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8b8,#ffcd43 55%,#f8a924)}
+.wx-moon{width:72%;height:72%;left:10%;top:8%;border-radius:50%;background:radial-gradient(circle at 30% 60%,#fff7d4,#c3d9f9 76%);mask-image:radial-gradient(circle at 75% 23%,transparent 48%,#000 49%);animation:wx-float 5s ease-in-out infinite}
+.wx-cloud{left:7%;top:46%;width:86%;height:27%;border-radius:100px;background:linear-gradient(#f0f5ff,#a4b8d4);box-shadow:0 6px 12px #0003;animation:wx-drift 5s ease-in-out infinite}
+.wx-cloud:before,.wx-cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;bottom:24%}
+.wx-cloud:before{width:44%;height:180%;left:12%}.wx-cloud:after{width:56%;height:215%;right:9%}
+.wx-cloud-back{left:40%;top:24%;width:56%;height:22%;opacity:.65;animation:wx-drift 7s ease-in-out infinite reverse}
+.wx-cloud-back:before{height:160%}.wx-cloud-back:after{height:185%}
+.wx[data-kind="sun"] .wx-sun,.wx[data-kind="moon"] .wx-moon,.wx[data-kind="partly-sun"] .wx-sun,.wx[data-kind="partly-moon"] .wx-moon{display:block}
+.wx[data-kind^="partly"] .wx-sun,.wx[data-kind^="partly"] .wx-moon{width:74%;height:74%;left:0;top:0}
+.wx:not([data-kind="sun"]):not([data-kind="moon"]):not([data-kind="unknown"]) .wx-cloud:not(.wx-cloud-back){display:block}
+.wx[data-kind="cloud"] .wx-cloud-back,.wx[data-kind="fog"] .wx-cloud-back{display:block}
+.wx[data-kind="rain"] .wx-cloud,.wx[data-kind="storm"] .wx-cloud,.wx[data-kind="sleet"] .wx-cloud{background:linear-gradient(#a2b7d0,#61758e)}
+.wx-precip{inset:69% 14% 0;overflow:hidden}
+.wx-precip i{display:block;width:8%;height:29%;top:0;background:#62bfff;border-radius:100px;transform:rotate(17deg);animation:wx-rain 1.15s linear infinite}
+.wx-precip i:nth-child(1){left:15%}.wx-precip i:nth-child(2){left:34%;animation-delay:-.6s}.wx-precip i:nth-child(3){left:57%;animation-delay:-.25s}.wx-precip i:nth-child(4){left:78%;animation-delay:-.85s}
+.wx[data-kind="rain"] .wx-precip,.wx[data-kind="snow"] .wx-precip,.wx[data-kind="sleet"] .wx-precip,.wx[data-kind="storm"] .wx-precip{display:block}
+.wx[data-kind="snow"] .wx-precip i,.wx[data-kind="sleet"] .wx-precip i:nth-child(even){width:12%;height:32%;border-radius:50%;background:#eaf6ff;animation:wx-snow 2.6s linear infinite}
+.wx[data-kind="storm"] .wx-precip{opacity:.7}
+.wx-bolt{z-index:2;left:40%;top:56%;width:32%;height:40%;background:#ffda54;clip-path:polygon(43% 0,100% 0,62% 39%,90% 39%,14% 100%,39% 52%,0 52%);animation:wx-glow 4s ease-in-out infinite}
+.wx[data-kind="storm"] .wx-bolt{display:block}
+.wx-fog{inset:61% 2% 0;background:repeating-linear-gradient(to bottom,transparent 0 13%,#b9cbdfd9 13% 24%,transparent 24% 37%);border-radius:8px;animation:wx-drift 5s ease-in-out infinite}
+.wx[data-kind="fog"] .wx-fog{display:block}
+.wx[data-kind="unknown"] .wx-unknown{display:grid;place-items:center;inset:12%;border:2px solid #627187;border-radius:50%;font-size:clamp(26px,4vw,60px);font-weight:700;color:#8797ab}
+@keyframes wx-spin{to{transform:rotate(360deg)}}@keyframes wx-float{50%{transform:translateY(5%)}}@keyframes wx-drift{50%{transform:translateX(5%)}}@keyframes wx-rain{0%{transform:translate(0,-110%) rotate(17deg);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(-115%,320%) rotate(17deg);opacity:0}}@keyframes wx-snow{0%{transform:translate(-30%,-120%);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(40%,310%);opacity:0}}@keyframes wx-glow{0%,100%{opacity:.65;filter:drop-shadow(0 0 0 #ffda54)}50%{opacity:1;filter:drop-shadow(0 0 5px #ffda54)}}
+@media(prefers-reduced-motion:reduce){.wx *{animation:none!important}.wx-precip i:nth-child(even){top:45%}}
+@media(max-width:600px){.weather-main{min-height:100px}}
+</style></head><body><div class="top">DELUXE FACILITIES &nbsp; | &nbsp; LIVE DASHBOARD</div><main class="dashboard"><section class="card news room-panel"><div class="heading">DELUXE MEETING ROOM BOOKINGS</div><div class="room-location">98 Theobalds Road · 1st Floor</div><div id="room-grid" class="room-grid" aria-label="Today's meeting room availability"></div><div class="room-footer"><div class="room-legend"><span><i class="room-available"></i>Available</span><span><i class="room-booked"></i>Booked</span><span><i class="room-unknown"></i>No data</span></div><span id="room-updated" aria-live="polite">Loading bookings…</span></div></section><section class="card clock"><div class="heading">CLOCK</div><div id="time" class="time">--:--</div><div id="date" class="date"></div><img class="facilities-logo" src="Deluxe facilities Logo.png" alt="Deluxe Facilities logo"></section><section class="card weather"><div class="heading">LONDON WEATHER</div><div class="weather-main"><div id="weather-art" class="wx" data-kind="unknown" aria-hidden="true"><span class="wx-sun"></span><span class="wx-moon"></span><span class="wx-cloud wx-cloud-back"></span><span class="wx-cloud"></span><span class="wx-precip"><i></i><i></i><i></i><i></i></span><span class="wx-fog"></span><span class="wx-bolt"></span><b class="wx-unknown">?</b></div><div id="temp" class="temp">--°C</div></div><div class="city">Greater London</div><div class="weather-condition" id="weather-condition">Loading weather…</div><div id="weather" class="detail"></div></section><section class="card slides"><img id="slide" src="christmas-london/regent.webp" alt="Illuminated angels hanging over Regent Street after dark"><div class="slide-caption"><span id="caption">Christmas lights on Regent Street</span><a class="slide-credits" href="christmas-london/credits.html" target="_blank" rel="noopener">Photo credits</a></div></section><section class="card video" id="video"><div class="placeholder">VIDEO PANEL<br>Set your YouTube video ID in the CONFIG section of index.html<br>or replace this panel with your own permitted video embed.</div></section><section class="card bbc"><div class="bbc-news"><div class="heading">BBC UK NEWS</div><div id="bbc" class="status">Loading latest headlines…</div></div><div class="tube-panel"><div class="heading">LONDON UNDERGROUND · LIVE STATUS</div><div id="tube-list" class="tube-list" aria-live="polite">Loading TfL line statuses…</div><div id="tube-updated" class="tube-updated">Updates every 60 seconds · TfL</div></div></section></main><div class="settings">Refresh: rooms 1 min · news 10 min · weather 15 min · images 6 sec</div><script>
 // CONFIGURATION: edit this section to customise your dashboard.
 const CONFIG={
  slides:[
@@ -55,7 +93,35 @@ const CONFIG={
 function clock(){const now=new Date();document.getElementById('time').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'}).format(now);document.getElementById('date').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}clock();setInterval(clock,1000);
 let slideIndex=0;function showSlide(){const s=CONFIG.slides[slideIndex++%CONFIG.slides.length];const img=document.getElementById('slide');img.src=s.url;img.alt=s.alt;document.getElementById('caption').textContent=s.caption}showSlide();setInterval(showSlide,6000);
 document.getElementById('video').innerHTML = '<video autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;background:#000"><source src="Deluxe_Sizzle_Reel_Envoy_720p.mp4" type="video/mp4"></video>';
-async function loadWeather(){const el=document.getElementById('weather');try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&wind_speed_unit=kmh&timezone=Europe%2FLondon',{cache:'no-store'});if(!r.ok)throw Error('Weather unavailable');const d=(await r.json()).current;document.getElementById('temp').textContent=Math.round(d.temperature_2m)+'°C';const codes={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Rain showers',81:'Rain showers',82:'Heavy showers',95:'Thunderstorm'};el.textContent=`${codes[d.weather_code]||'Current conditions'} · ${d.relative_humidity_2m}% humidity · ${Math.round(d.wind_speed_10m)} km/h wind`}catch(e){el.textContent='Live weather temporarily unavailable'}}loadWeather();setInterval(loadWeather,900000);
+
+function weatherVisual(code,isDay){
+ const night=isDay===0;
+ const codes={0:night?'Clear night':'Sunny',1:night?'Mainly clear night':'Mostly sunny',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Heavy freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Heavy freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Light rain showers',81:'Rain showers',82:'Heavy rain showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with heavy hail'};
+ let kind='unknown';
+ if(code===0)kind=night?'moon':'sun';
+ else if(code===1||code===2)kind=night?'partly-moon':'partly-sun';
+ else if(code===3)kind='cloud';
+ else if([45,48].includes(code))kind='fog';
+ else if([51,53,55,61,63,65,80,81,82].includes(code))kind='rain';
+ else if([56,57,66,67].includes(code))kind='sleet';
+ else if([71,73,75,77,85,86].includes(code))kind='snow';
+ else if([95,96,99].includes(code))kind='storm';
+ return {kind,label:codes[code]||'Current conditions'};
+}
+async function loadWeather(){
+ const detail=document.getElementById('weather'),condition=document.getElementById('weather-condition'),art=document.getElementById('weather-art'),temp=document.getElementById('temp');
+ try{
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&wind_speed_unit=kmh&timezone=Europe%2FLondon',{cache:'no-store'});
+  if(!r.ok)throw Error('Weather unavailable');
+  const d=(await r.json()).current;
+  if(!d||!Number.isFinite(d.temperature_2m)||!Number.isFinite(d.weather_code))throw Error('Weather unavailable');
+  const visual=weatherVisual(d.weather_code,d.is_day);
+  temp.textContent=Math.round(d.temperature_2m)+'°C';condition.textContent=visual.label;art.dataset.kind=visual.kind;
+  detail.textContent=[Number.isFinite(d.relative_humidity_2m)?d.relative_humidity_2m+'% humidity':'',Number.isFinite(d.wind_speed_10m)?Math.round(d.wind_speed_10m)+' km/h wind':''].filter(Boolean).join(' · ');
+ }catch(e){temp.textContent='--°C';art.dataset.kind='unknown';condition.textContent='Weather unavailable';detail.textContent='Retrying automatically'}
+}
+loadWeather();setInterval(loadWeather,900000);
+
 // RSS feeds: public RSS-to-JSON gateway is a third-party dependency. Some feeds may be blocked or rate-limited.
 // The fallback keeps the dashboard usable and links to the publisher if that occurs.
 function renderNews(id,items,publisher,url){const el=document.getElementById(id);el.replaceChildren();if(!items.length){el.innerHTML=`<div class="status">Headlines cannot be loaded right now.<p><a style="color:#5caaff" target="_blank" rel="noopener" href="${url}">Open ${publisher} news</a></p></div>`;return}for(const item of items.slice(0,5)){const row=document.createElement('div');row.className='item';const dot=document.createElement('span');dot.className='dot';const body=document.createElement('div');const a=document.createElement('a');a.href=item.link||url;a.target='_blank';a.rel='noopener';a.textContent=item.title||'Latest headline';const small=document.createElement('small');small.textContent=publisher;body.append(a,small);row.append(dot,body);el.append(row)}}
