@@ -79,6 +79,23 @@
 
 /* Match all panel headings to the meeting-room heading. */
 .dashboard .heading{color:var(--blue);font-size:clamp(16px,1.05vw,20px);line-height:1.15;font-weight:700;letter-spacing:1px}
+
+/* Raised panels with a top-left light source. */
+.dashboard .card:not(.bbc),.dashboard .bbc-news,.dashboard .tube-panel{
+ position:relative;border-radius:14px;
+ background:linear-gradient(155deg,#222e43 0%,#161e2d 32%,#101520 72%,#0c1019 100%);
+ box-shadow:inset 0 1px 0 #71829b,inset 1px 0 0 #485875,
+ inset -1px -2px 0 #080c14,inset 0 3px 6px #afceff12,
+ 0 3px 0 #060911,0 7px 10px #0009,0 12px 22px #02050c55;
+}
+.dashboard .card.bbc{background:none;padding:0;gap:12px;overflow:visible}
+.dashboard .bbc-news,.dashboard .tube-panel{padding:16px;min-width:0;overflow:hidden;border:0}
+.dashboard .heading{text-shadow:0 2px 2px #050912}
+.dashboard .clock .facilities-logo{max-height:min(205px,21vh);margin-top:16px}
+.dashboard .tube-panel .heading{letter-spacing:.6px}
+@media(min-width:1101px) and (max-height:820px){.dashboard .tube-list{gap:2px}.dashboard .tube-row{min-height:19px}}
+.dashboard .video video{border-radius:8px}
+@media(max-width:650px){.dashboard .tube-panel{margin-top:12px}}
 </style></head><body><div class="top">DELUXE FACILITIES &nbsp; | &nbsp; LIVE DASHBOARD</div><main class="dashboard"><section class="card news room-panel"><div class="heading">DELUXE MEETING ROOM BOOKINGS</div><div class="room-location">98 Theobalds Road · 1st Floor</div><div id="room-grid" class="room-grid" aria-label="Today's meeting room availability"></div><div class="room-footer"><div class="room-legend"><span><i class="room-available"></i>Available</span><span><i class="room-booked"></i>Booked</span><span><i class="room-unknown"></i>No data</span></div><span id="room-updated" aria-live="polite">Loading bookings…</span></div></section><section class="card clock"><div class="heading">TIME</div><div id="time" class="time">--:--</div><div id="date" class="date"></div><img class="facilities-logo" src="Deluxe facilities Logo.png" alt="Deluxe Facilities logo"></section><section class="card weather"><div class="heading">LONDON WEATHER</div><div class="weather-main"><div id="weather-art" class="wx" data-kind="unknown" aria-hidden="true"><span class="wx-sun"></span><span class="wx-moon"></span><span class="wx-cloud wx-cloud-back"></span><span class="wx-cloud"></span><span class="wx-precip"><i></i><i></i><i></i><i></i></span><span class="wx-fog"></span><span class="wx-bolt"></span><b class="wx-unknown">?</b></div><div id="temp" class="temp">--°C</div></div><div class="city">Greater London</div><div class="weather-condition" id="weather-condition">Loading weather…</div><div id="weather" class="detail"></div></section><section class="card slides"><img id="slide" src="christmas-london/regent.webp" alt="Illuminated angels hanging over Regent Street after dark"><div class="slide-caption"><span id="caption">Christmas lights on Regent Street</span><a class="slide-credits" href="christmas-london/credits.html" target="_blank" rel="noopener">Photo credits</a></div></section><section class="card video" id="video"><div class="placeholder">VIDEO PANEL<br>Set your YouTube video ID in the CONFIG section of index.html<br>or replace this panel with your own permitted video embed.</div></section><section class="card bbc"><div class="bbc-news"><div class="heading">BBC UK NEWS</div><div id="bbc" class="status">Loading latest headlines…</div></div><div class="tube-panel"><div class="heading">LONDON UNDERGROUND · LIVE STATUS</div><div id="tube-list" class="tube-list" aria-live="polite">Loading TfL line statuses…</div><div id="tube-updated" class="tube-updated">Updates every 60 seconds · TfL</div></div></section></main><div class="settings">Refresh: rooms 1 min · news 10 min · weather 15 min · images 6 sec</div><script>
 // CONFIGURATION: edit this section to customise your dashboard.
 const CONFIG={
