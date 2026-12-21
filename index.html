@@ -19,7 +19,26 @@
 .tube-updated{font-size:10px;color:#a4a9b7;margin-top:9px}
 @media(max-width:1100px){.bbc{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.bbc{display:block}.tube-panel{border-left:0;border-top:1px solid #30333e;padding:14px 0 0;margin-top:15px}}
-.clock .facilities-logo{display:block;width:min(90%,205px);max-height:205px;object-fit:contain;margin:24px auto 0;border-radius:8px}.slide-credits{display:block;width:fit-content;margin-top:4px;font-size:11px;font-weight:400;color:#e2e5ec;text-decoration:underline}</style></head><body><div class="top">DELUXE FACILITIES &nbsp; | &nbsp; LIVE DASHBOARD</div><main class="dashboard"><section class="card news"><div class="heading">SKY NEWS</div><div id="sky" class="status">Loading latest headlines…</div></section><section class="card clock"><div class="heading">CLOCK</div><div id="time" class="time">--:--</div><div id="date" class="date"></div><img class="facilities-logo" src="Deluxe facilities Logo.png" alt="Deluxe Facilities logo"></section><section class="card weather"><div class="heading">LONDON WEATHER</div><div id="temp" class="temp">--°C</div><div class="city">Greater London</div><div id="weather" class="detail">Loading forecast…</div></section><section class="card slides"><img id="slide" src="christmas-london/regent.webp" alt="Illuminated angels hanging over Regent Street after dark"><div class="slide-caption"><span id="caption">Christmas lights on Regent Street</span><a class="slide-credits" href="christmas-london/credits.html" target="_blank" rel="noopener">Photo credits</a></div></section><section class="card video" id="video"><div class="placeholder">VIDEO PANEL<br>Set your YouTube video ID in the CONFIG section of index.html<br>or replace this panel with your own permitted video embed.</div></section><section class="card bbc"><div class="bbc-news"><div class="heading">BBC UK NEWS</div><div id="bbc" class="status">Loading latest headlines…</div></div><div class="tube-panel"><div class="heading">LONDON UNDERGROUND · LIVE STATUS</div><div id="tube-list" class="tube-list" aria-live="polite">Loading TfL line statuses…</div><div id="tube-updated" class="tube-updated">Updates every 60 seconds · TfL</div></div></section></main><div class="settings">Refresh: news 10 min · weather 15 min · images 6 sec</div><script>
+.clock .facilities-logo{display:block;width:min(90%,205px);max-height:205px;object-fit:contain;margin:24px auto 0;border-radius:8px}.slide-credits{display:block;width:fit-content;margin-top:4px;font-size:11px;font-weight:400;color:#e2e5ec;text-decoration:underline}
+/* Compact Evoko room availability in the former Sky News panel. */
+.room-panel{display:flex;flex-direction:column;padding:16px;gap:6px}
+.room-panel .heading{margin:0}
+.room-location{font-size:12px;color:var(--muted)}
+.room-grid{display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));grid-template-rows:24px repeat(10,minmax(0,1fr)) 14px;gap:3px;flex:1;min-height:0}
+.room-heading,.room-time{display:flex;align-items:center;justify-content:center;font-weight:700;white-space:nowrap;font-size:clamp(11px,.85vw,16px)}
+.room-heading{background:#263449;border-radius:4px}
+.room-time{justify-content:flex-start;font-size:clamp(10px,.75vw,14px)}
+.room-cell{position:relative;display:flex;flex-direction:column;border-radius:3px;overflow:hidden;min-height:0}
+.room-slot{flex:1;min-height:0}
+.room-available{background:#16834b}.room-booked{background:#c52e40}.room-unknown{background:#475569}
+.room-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,.65vw,13px);font-weight:700;white-space:nowrap;color:#fff}
+.room-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;font-size:11px;color:var(--muted)}
+.room-legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.room-legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.room-legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+@media(max-width:1100px){.room-panel{min-height:330px}}
+@media(max-width:600px){.room-panel{height:350px}}
+</style></head><body><div class="top">DELUXE FACILITIES &nbsp; | &nbsp; LIVE DASHBOARD</div><main class="dashboard"><section class="card news room-panel"><div class="heading">DELUXE MEETING ROOM BOOKINGS</div><div class="room-location">98 Theobalds Road · 1st Floor</div><div id="room-grid" class="room-grid" aria-label="Today's meeting room availability"></div><div class="room-footer"><div class="room-legend"><span><i class="room-available"></i>Available</span><span><i class="room-booked"></i>Booked</span><span><i class="room-unknown"></i>No data</span></div><span id="room-updated" aria-live="polite">Loading bookings…</span></div></section><section class="card clock"><div class="heading">CLOCK</div><div id="time" class="time">--:--</div><div id="date" class="date"></div><img class="facilities-logo" src="Deluxe facilities Logo.png" alt="Deluxe Facilities logo"></section><section class="card weather"><div class="heading">LONDON WEATHER</div><div id="temp" class="temp">--°C</div><div class="city">Greater London</div><div id="weather" class="detail">Loading forecast…</div></section><section class="card slides"><img id="slide" src="christmas-london/regent.webp" alt="Illuminated angels hanging over Regent Street after dark"><div class="slide-caption"><span id="caption">Christmas lights on Regent Street</span><a class="slide-credits" href="christmas-london/credits.html" target="_blank" rel="noopener">Photo credits</a></div></section><section class="card video" id="video"><div class="placeholder">VIDEO PANEL<br>Set your YouTube video ID in the CONFIG section of index.html<br>or replace this panel with your own permitted video embed.</div></section><section class="card bbc"><div class="bbc-news"><div class="heading">BBC UK NEWS</div><div id="bbc" class="status">Loading latest headlines…</div></div><div class="tube-panel"><div class="heading">LONDON UNDERGROUND · LIVE STATUS</div><div id="tube-list" class="tube-list" aria-live="polite">Loading TfL line statuses…</div><div id="tube-updated" class="tube-updated">Updates every 60 seconds · TfL</div></div></section></main><div class="settings">Refresh: rooms 1 min · news 10 min · weather 15 min · images 6 sec</div><script>
 // CONFIGURATION: edit this section to customise your dashboard.
 const CONFIG={
  slides:[
@@ -41,7 +60,7 @@ async function loadWeather(){const el=document.getElementById('weather');try{con
 // The fallback keeps the dashboard usable and links to the publisher if that occurs.
 function renderNews(id,items,publisher,url){const el=document.getElementById(id);el.replaceChildren();if(!items.length){el.innerHTML=`<div class="status">Headlines cannot be loaded right now.<p><a style="color:#5caaff" target="_blank" rel="noopener" href="${url}">Open ${publisher} news</a></p></div>`;return}for(const item of items.slice(0,5)){const row=document.createElement('div');row.className='item';const dot=document.createElement('span');dot.className='dot';const body=document.createElement('div');const a=document.createElement('a');a.href=item.link||url;a.target='_blank';a.rel='noopener';a.textContent=item.title||'Latest headline';const small=document.createElement('small');small.textContent=publisher;body.append(a,small);row.append(dot,body);el.append(row)}}
 async function loadFeed(id,url,publisher,site){try{const endpoint='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url);const response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw Error('Feed unavailable');const data=await response.json();if(data.status!=='ok'||!Array.isArray(data.items))throw Error('Feed unavailable');renderNews(id,data.items,publisher,site)}catch(e){renderNews(id,[],publisher,site)}}
-function refreshNews(){loadFeed('sky','https://feeds.skynews.com/feeds/rss/home.xml','Sky News','https://news.sky.com/uk');loadFeed('bbc','https://feeds.bbci.co.uk/news/uk/rss.xml','BBC News','https://www.bbc.co.uk/news/uk')}refreshNews();setInterval(refreshNews,600000);
+function refreshNews(){loadFeed('bbc','https://feeds.bbci.co.uk/news/uk/rss.xml','BBC News','https://www.bbc.co.uk/news/uk')}refreshNews();setInterval(refreshNews,600000);
 
 // Live status for all 11 London Underground lines, supplied by TfL's public API.
 const tubeLines=[
@@ -82,4 +101,42 @@ async function refreshTube(){
  }catch(e){drawTube(new Map(),true);note.textContent='TfL status temporarily unavailable · Retrying every 60 sec'}
 }
 drawTube(new Map());refreshTube();setInterval(refreshTube,60000);
+
+const meetingRooms=['1.22','1.23','1.24','1.25'];
+const roomDateFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
+function roomToday(){const parts=roomDateFormat.formatToParts(new Date());const get=type=>parts.find(part=>part.type===type).value;return get('year')+'-'+get('month')+'-'+get('day')}
+function roomAvailability(value){return typeof value==='string'&&value.length===40?value.split('').map(s=>s==='0'?'0':'1234'.includes(s)?'1':'?').join(''):'?'.repeat(40)}
+function drawRooms(data){
+ const grid=document.getElementById('room-grid');grid.replaceChildren();
+ function add(className,label){const el=document.createElement('div');el.className=className;el.textContent=label;grid.append(el);return el}
+ add('','');
+ for(const number of meetingRooms)add('room-heading',number);
+ for(let hour=9;hour<19;hour++){
+  const time=String(hour).padStart(2,'0')+':00';add('room-time',time);
+  for(const number of meetingRooms){
+   const room=data?.rooms?.find(r=>r.name==='Meeting Room '+number);
+   const slots=roomAvailability(room?.availability).slice((hour-9)*4,(hour-8)*4);
+   const cell=add('room-cell','');
+   const states={'0':'Available','1':'Booked','?':'No data'};
+   cell.title=number+' · '+time+' · '+slots.split('').map(s=>states[s]).join(' / ');
+   cell.setAttribute('aria-label',cell.title);
+   for(const s of slots){const part=document.createElement('div');part.className='room-slot room-'+(s==='0'?'available':s==='1'?'booked':'unknown');cell.append(part)}
+   const label={'0000':'AVAILABLE','1111':'BOOKED','????':'NO DATA'}[slots];
+   if(label){const text=document.createElement('span');text.className='room-label';text.textContent=label;cell.append(text)}
+  }
+ }
+ add('room-time','19:00');
+}
+async function refreshRooms(){
+ const note=document.getElementById('room-updated');
+ try{
+  const response=await fetch('../Evoko-Public/bookings.json?t='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw Error('Bookings unavailable');
+  const data=await response.json();
+  const updated=new Date(data.updated);const age=Date.now()-updated.getTime();
+  if(data.date!==roomToday()||!Number.isFinite(age)||age< -60000||age>15*60*1000||!Array.isArray(data.rooms)||!data.rooms.some(r=>/[01]/.test(roomAvailability(r.availability))))throw Error('Bookings stale');
+  drawRooms(data);note.textContent='Updated '+updated.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
+ }catch(e){drawRooms(null);note.textContent='Awaiting live booking data'}
+}
+drawRooms(null);refreshRooms();setInterval(refreshRooms,60000);
 </script></body></html>
